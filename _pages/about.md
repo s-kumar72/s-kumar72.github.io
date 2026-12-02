@@ -37,7 +37,7 @@ redirect_from:
 </div>
 
 <div class="project">
-<a href="/projects/#vlm-symbolic-planner"><img src="/images/vlm-planner.jpg" alt="Franka arm rearranging lettered blocks on a 3x3 taped grid" loading="lazy"></a>
+<video src="/files/vlm-sim.mp4" autoplay loop muted playsinline preload="metadata" style="width:100%;border-radius:8px" aria-label="Franka arm rearranging blocks in simulation, 2x speed"></video>
 <h3><a href="/projects/#vlm-symbolic-planner">VLM-based symbolic planner</a></h3>
 <p class="when">CMU Robot Autonomy · Fall 2026 to present</p>
 <p>A Franka arm that rearranges blocks to match a goal photo. Gemini Robotics-ER 2 reads the board as a symbolic grid, A* plans the moves, and each move runs as a pick-and-place in MuJoCo and on the real robot.</p>
