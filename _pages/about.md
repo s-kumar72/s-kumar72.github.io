@@ -29,11 +29,19 @@ redirect_from:
 <div class="projects">
 
 <div class="project">
-<a href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation"><img src="/images/fig_sensors-1.png" alt="Simulation sensor setup for multimodal transparent object manipulation" loading="lazy"></a>
-<h3><a href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">Multimodal perception for transparent object manipulation</a></h3>
+<a href="/projects/#transparent-object-manipulation"><img src="/images/fig_sensors-1.png" alt="Simulated RGB, depth, and thermal views of a transparent glass in MuJoCo" loading="lazy"></a>
+<h3><a href="/projects/#transparent-object-manipulation">Multimodal perception for transparent object manipulation</a></h3>
 <p class="when">CMU Deep Learning (11-785) · Fall 2026 to present</p>
-<p>Fusing RGB-D and thermal data so a robot can perceive and grasp glass cups and other transparent objects.</p>
-<p class="buttons"><a class="button button--small" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub</a></p>
+<p>A reliability-aware RGB, depth, and thermal fusion network that weights each sensor per image patch, used as the image encoder for a Diffusion Policy that grasps glass objects.</p>
+<p class="buttons"><a class="button button--small" href="/projects/#transparent-object-manipulation">Details</a><a class="button button--small" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub</a></p>
+</div>
+
+<div class="project">
+<a href="/projects/#vlm-symbolic-planner"><img src="/images/vlm-planner.jpg" alt="Franka arm rearranging lettered blocks on a 3x3 taped grid" loading="lazy"></a>
+<h3><a href="/projects/#vlm-symbolic-planner">VLM-based symbolic planner</a></h3>
+<p class="when">CMU Robot Autonomy · Fall 2026 to present</p>
+<p>A Franka arm that rearranges blocks to match a goal photo. Gemini Robotics-ER 2 reads the board as a symbolic grid, A* plans the moves, and each move runs as a pick-and-place in MuJoCo and on the real robot.</p>
+<p class="buttons"><a class="button button--small" href="/projects/#vlm-symbolic-planner">Details</a><a class="button button--small" href="https://github.com/s-kumar72/vlm-based-symbolic-planner">GitHub</a></p>
 </div>
 
 <div class="project">
