@@ -7,10 +7,50 @@ author_profile: false
 {% include site-style.html %}
 
 <ul class="jump">
+<li><a href="#transparent-object-manipulation">Transparent Object Manipulation</a></li>
+<li><a href="#vlm-symbolic-planner">VLM-Based Symbolic Planner</a></li>
 <li><a href="#sidewalk-sidekick">Sidewalk Sidekick</a></li>
 <li><a href="#flute-musician">Flute Musician</a></li>
 <li><a href="#skin-lesion-detection-model">Skin Lesion Detection Model</a></li>
 </ul>
+
+## Multimodal Transparent Object Manipulation {#transparent-object-manipulation}
+
+<p class="proj-meta">CMU Introduction to Deep Learning (11-785), Fall 2026 to present · Team of 4</p>
+
+Transparent objects are hard for robots to perceive. Depth cameras return holes or see straight through glass, and RGB alone often misses it. Thermal cameras can show glass clearly, but they also fail when the glass object and the scene background are the same temperature (thermal crossover). This project asks whether a robot can learn *when* to trust each sensor and use that to grasp glass objects reliably.
+
+**My contributions**
+
+1. **Simulation and data pipeline:** a MuJoCo scene with a Kinova Gen3 lite arm, simulated RGB, depth, and thermal cameras that reproduce real failure modes (depth holes on glass, thermal crossover), five transparent objects, a scripted teacher, and demo datasets in Diffusion Policy's format.
+2. **Reliability-aware fusion network:** I extended an RGB-thermal glass segmentation model to RGB-D-thermal. Each sensor has its own ResNet-18 encoder, and a fusion transformer gives each sensor a weight for each image patch. Bounded gate scores, random sensor damage during training, and a small gate-supervision loss make the weights respond to sensor failures.
+3. **Policy integration and ablation design:** I used the fusion network as the image encoder for Diffusion Policy and designed the ablation study, covering pre-training, the sensor weights, the readout, and individual sensors.
+
+**Results**
+
+- The segmentation network reaches **82% glass IoU** in sim, and the thermal weight drops from **0.29 to 0.05** when thermal crossover hides the glass.
+- A full-resolution keypoint readout (spatial softmax) raised grasp success to **53%, compared with 43%** for the RGB-D-thermal baseline over three seeds. It also cut the median grasp miss from **3.3 cm to 1.1 cm**. Most of the gain is in scenes where depth can't see the glass.
+- Ablations showed that pre-training on glass masks is essential: success falls to 2% without it. They also showed that the sensor weights become equal once the policy is trained. That points to readout precision, not reliability weighting, as the main bottleneck.
+
+<p><a class="btn-link" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub repository</a></p>
+
+## VLM-Based Symbolic Planner {#vlm-symbolic-planner}
+
+<p class="proj-meta">CMU Robot Autonomy, Fall 2026 to present · Team of 4</p>
+
+Given two top-down photos of a 3×3 grid, one of the current board and one of the goal, the robot works out how to get from one to the other and completest the task. The pipeline goes from perception to a symbolic state, then to a plan, then to execution on a Franka Panda arm.
+
+**How it works**
+
+1. **Perception (Gemini Robotics-ER 2):** both photos are sent to the VLM with a strict response schema, so it returns each object's grid cell as JSON. Answers are checked (known object names, cells inside the grid), and two answers must agree. Any reading that fails is rejected and requested again. Calibration converts grid cells to positions in the robot's frame.
+2. **Planning (PDDL + A\*):** the two states become a PDDL problem with a single `move` action. A* search, with an admissible heuristic (the number of goal facts not yet true), finds the shortest sequence of moves. When two blocks need to swap places, one is parked in a buffer cell.
+3. **Execution:** each move becomes a top-down pick-and-place, solved with inverse kinematics. It runs in MuJoCo and on the real Franka through frankapy.
+
+**My contributions:** I wrote the Gemini perception pipeline, the A* planner, and helped integrate the simulation and real-robot execution code.
+
+**Next steps:** the robot will play tic-tac-toe autonomously against a human. A teammate trained a Q-learning agent, and I'm integrating it with closed-loop perception that re-observes the board after each move. Symbolic planning will then reset the board after each game.
+
+<p><a class="btn-link" href="https://github.com/s-kumar72/vlm-based-symbolic-planner">GitHub repository</a></p>
 
 ## Sidewalk Sidekick {#sidewalk-sidekick}
 
