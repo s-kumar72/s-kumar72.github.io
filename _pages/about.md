@@ -33,7 +33,7 @@ redirect_from:
 <h3><a href="/projects/#transparent-object-manipulation">Multimodal perception for transparent object manipulation</a></h3>
 <p class="when">CMU Deep Learning (11-785) · Fall 2026 to present</p>
 <p>A reliability-aware RGB, depth, and thermal fusion network that weights each sensor per image patch, used as the image encoder for a Diffusion Policy that grasps glass objects.</p>
-<p class="buttons"><a class="button button--small" href="/projects/#transparent-object-manipulation">Details</a><a class="button button--small" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub</a><a class="button button--small" href="/files/multimodal-transparent-object-manipulation-report.pdf">Report</a></p>
+<p class="buttons"><a class="button button--small" href="/projects/#transparent-object-manipulation">Details</a><a class="button button--small" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub</a><a class="button button--small" href="/files/multimoda-transparent-object-manipulation-report.pdf">Report</a></p>
 </div>
 
 <div class="project">
