@@ -32,7 +32,7 @@ Transparent objects are hard for robots to perceive. Depth cameras return holes 
 - A full-resolution keypoint readout (spatial softmax) raised grasp success to **53%, compared with 43%** for the RGB-D-thermal baseline over three seeds. It also cut the median grasp miss from **3.3 cm to 1.1 cm**. Most of the gain is in scenes where depth can't see the glass.
 - Ablations showed that pre-training on glass masks is essential: success falls to 2% without it. They also showed that the sensor weights become equal once the policy is trained. That points to readout precision, not reliability weighting, as the main bottleneck.
 
-<p><a class="btn-link" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub repository</a></p>
+<p><a class="btn-link" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub repository</a><a class="btn-link" href="/files/multimodal-transparent-object-manipulation-report.pdf">Final report (PDF)</a></p>
 
 ## VLM-Based Symbolic Planner {#vlm-symbolic-planner}
 
@@ -50,7 +50,7 @@ Given two top-down photos of a 3×3 grid, one of the current board and one of th
 
 **Next steps:** the robot will play tic-tac-toe autonomously against a human. A teammate trained a Q-learning agent, and I'm integrating it with closed-loop perception that re-observes the board after each move. Symbolic planning will then reset the board after each game.
 
-<p><a class="btn-link" href="https://github.com/s-kumar72/vlm-based-symbolic-planner">GitHub repository</a></p>
+<p><a class="btn-link" href="https://github.com/s-kumar72/vlm-based-symbolic-planner">GitHub repository</a><a class="btn-link" href="/files/vlm-symbolic-planner-report.pdf">Final report (PDF)</a><a class="btn-link" href="https://youtu.be/ST0Utlv0ckA">Final video</a></p>
 
 ## Sidewalk Sidekick {#sidewalk-sidekick}
 

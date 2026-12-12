@@ -24,24 +24,32 @@ redirect_from:
 </div>
 </section>
 
-<h2 class="section-title" id="projects">Projects</h2>
+<h2 class="section-title wide" id="projects">Projects</h2>
 
-<div class="projects">
+<div class="projects projects--wide wide">
 
 <div class="project">
 <a href="/projects/#transparent-object-manipulation"><img src="/images/fig_sensors-1.png" alt="Simulated RGB, depth, and thermal views of a transparent glass in MuJoCo" loading="lazy"></a>
 <h3><a href="/projects/#transparent-object-manipulation">Multimodal perception for transparent object manipulation</a></h3>
 <p class="when">CMU Deep Learning (11-785) · Fall 2026 to present</p>
 <p>A reliability-aware RGB, depth, and thermal fusion network that weights each sensor per image patch, used as the image encoder for a Diffusion Policy that grasps glass objects.</p>
-<p class="buttons"><a class="button button--small" href="/projects/#transparent-object-manipulation">Details</a><a class="button button--small" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub</a></p>
+<p class="buttons"><a class="button button--small" href="/projects/#transparent-object-manipulation">Details</a><a class="button button--small" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub</a><a class="button button--small" href="/files/multimodal-transparent-object-manipulation-report.pdf">Report</a></p>
 </div>
 
 <div class="project">
-<video src="/files/vlm-sim.mp4" autoplay loop muted playsinline preload="metadata" style="width:100%;border-radius:8px" aria-label="Franka arm rearranging blocks in simulation, 2x speed"></video>
+<a href="https://mrsdprojects.ri.cmu.edu/2027teamg/"><img src="/images/uav-radar.jpg" alt="Top-down radar intensity map from the UAV's sensor, showing returns from walls and objects around the radar" loading="lazy"></a>
+<h3><a href="https://mrsdprojects.ri.cmu.edu/2027teamg/">FireFlight: an autonomous drone for fire search and rescue</a></h3>
+<p class="when">CMU MRSD capstone · Fall 2026 to present</p>
+<p>An autonomous drone and firefighter wearables to give fire crews better situational awareness during search and rescue. We're developing a system that combines thermal, radar, and RGB sensing with collaborative SLAM and a live map for fire command.</p>
+<p class="buttons"><a class="button button--small" href="https://mrsdprojects.ri.cmu.edu/2027teamg/">Website</a></p>
+</div>
+
+<div class="project">
+<video src="/files/vlm-sim.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Franka arm rearranging blocks in simulation, 2x speed"></video>
 <h3><a href="/projects/#vlm-symbolic-planner">VLM-based symbolic planner</a></h3>
 <p class="when">CMU Robot Autonomy · Fall 2026 to present</p>
 <p>A Franka arm that rearranges blocks to match a goal photo. Gemini Robotics-ER 2 reads the board as a symbolic grid, A* plans the moves, and each move runs as a pick-and-place in MuJoCo and on the real robot.</p>
-<p class="buttons"><a class="button button--small" href="/projects/#vlm-symbolic-planner">Details</a><a class="button button--small" href="https://github.com/s-kumar72/vlm-based-symbolic-planner">GitHub</a></p>
+<p class="buttons"><a class="button button--small" href="/projects/#vlm-symbolic-planner">Details</a><a class="button button--small" href="https://github.com/s-kumar72/vlm-based-symbolic-planner">GitHub</a><a class="button button--small" href="/files/vlm-symbolic-planner-report.pdf">Report</a><a class="button button--small" href="https://youtu.be/ST0Utlv0ckA">Video</a></p>
 </div>
 
 <div class="project">
@@ -51,13 +59,6 @@ redirect_from:
 <p>A wheeled quadruped with LIDAR, RGB-D perception, and a shared-control handle that guides blind and visually impaired people around sidewalk obstacles.</p>
 <p class="note">Overall Honorable Mention out of 230+ teams</p>
 <p class="buttons"><a class="button button--small" href="/projects/#sidewalk-sidekick">Details</a><a class="button button--small" href="https://youtu.be/_x3aDHAftAU">Video</a></p>
-</div>
-
-<div class="project">
-<img src="/images/uav-radar.jpg" alt="Top-down radar intensity map from the UAV's sensor, showing returns from walls and objects around the radar" loading="lazy">
-<h3>FireFlight: an autonomous drone for fire search and rescue</h3>
-<p class="when">CMU MRSD capstone · Fall 2026 to present</p>
-<p>An autonomous drone and firefighter wearables to give fire crews better situational awareness during search and rescue. We're developing a system that combines thermal, radar, and RGB sensing with collaborative SLAM and a live map for fire command.</p>
 </div>
 
 <div class="project">
@@ -71,7 +72,7 @@ redirect_from:
 
 </div>
 
-<p class="more">Also: <a href="/projects/#flute-musician">a flute-playing robot</a>, <a href="/projects/#skin-lesion-detection-model">a skin lesion classifier</a>, and <a href="/research/#advanced-manufacturing-pilot-facility-ampf">Schlieren flow imaging</a>.</p>
+<p class="more wide">Also: <a href="/projects/#flute-musician">a flute-playing robot</a>, <a href="/projects/#skin-lesion-detection-model">a skin lesion classifier</a>, and <a href="/research/#advanced-manufacturing-pilot-facility-ampf">Schlieren flow imaging</a>.</p>
 
 <h2 class="section-title" id="experience">Experience</h2>
 
