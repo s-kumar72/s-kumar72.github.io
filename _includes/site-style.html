@@ -68,7 +68,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.25rem 2rem;
 }
-.project img {
+.project img,
+.project video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -85,6 +86,26 @@
 .page__content .more { margin: 1.75rem 0 0; color: var(--muted); }
 @media (max-width: 760px) {
   .projects { grid-template-columns: 1fr; }
+}
+/* Wide screens: let the homepage Projects section break out of the narrow
+   text column so four projects fit in one row. `.wide` re-centers the block
+   on the page and caps it just under the window width. */
+@media (min-width: 1000px) {
+  .page__content .wide {
+    position: relative;
+    left: 50%;
+    width: min(1240px, calc(100vw - 4rem));
+    /* the theme puts the text column ~2% right of center; undo that */
+    transform: translateX(calc(-50% - min(2vw, 26px)));
+  }
+  .projects--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+}
+@media (min-width: 1080px) {
+  .projects--wide { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .page__content .projects--wide .project h3 { font-size: 1.1rem; }
+  .page__content .projects--wide .project p { font-size: .9rem; }
+  .page__content .projects--wide .buttons { gap: .4rem; }
+  .page__content .projects--wide a.button--small { padding: .28rem .7rem; font-size: .82rem; }
 }
 
 /* Experience and education: one line each */
