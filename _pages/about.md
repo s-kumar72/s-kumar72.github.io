@@ -53,7 +53,7 @@ redirect_from:
 </div>
 
 <div class="project">
-<a href="/projects/#sidewalk-sidekick"><img src="https://img.youtube.com/vi/_x3aDHAftAU/hqdefault.jpg" alt="Sidewalk Sidekick wheeled quadruped robot" loading="lazy"></a>
+<a href="/projects/#sidewalk-sidekick"><img src="/images/sidewalk-sidekick.jpg" alt="A user walking a sidewalk with the Sidewalk Sidekick robot, steering around a fallen scooter" loading="lazy"></a>
 <h3><a href="/projects/#sidewalk-sidekick">Sidewalk Sidekick</a></h3>
 <p class="when">Georgia Tech capstone · Spring 2026</p>
 <p>A wheeled quadruped with LIDAR, RGB-D perception, and a shared-control handle that guides blind and visually impaired people around sidewalk obstacles.</p>
