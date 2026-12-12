@@ -40,7 +40,7 @@ redirect_from:
 <a href="https://mrsdprojects.ri.cmu.edu/2027teamg/"><img src="/images/uav-radar.jpg" alt="Top-down radar intensity map from the drone's sensor, showing returns from walls and objects around the radar" loading="lazy"></a>
 <h3><a href="https://mrsdprojects.ri.cmu.edu/2027teamg/">FireFlight: comprehensive situational awareness for firefighters</a></h3>
 <p class="when">CMU MRSD capstone · Fall 2026 to present</p>
-<p>An autonomous drone and a sensor-equipped firefighter helmet that map a fire scene together. Thermal, radar, and RGB data from both feed collaborative SLAM (C-SLAM), merging what each one sees into a single live map for fire command.</p>
+<p>An autonomous drone and a sensor-equipped firefighter helmet that map a fire scene together. The drone senses with thermal, radar, and RGB, the helmet with thermal and radar, and collaborative SLAM (C-SLAM) merges what both see into a single live map for fire command.</p>
 <p class="buttons"><a class="button button--small" href="https://mrsdprojects.ri.cmu.edu/2027teamg/">Website</a></p>
 </div>
 
