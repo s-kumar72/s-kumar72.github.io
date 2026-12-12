@@ -45,10 +45,10 @@ redirect_from:
 </div>
 
 <div class="project">
-<video src="/files/vlm-sim.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Franka arm rearranging blocks in simulation, 2x speed"></video>
-<h3><a href="/projects/#vlm-symbolic-planner">VLM-based symbolic planner</a></h3>
-<p class="when">CMU Robot Autonomy · Fall 2026 to present</p>
-<p>A Franka arm that rearranges blocks to match a goal photo. Gemini Robotics-ER 2 reads the board as a symbolic grid, A* plans the moves, and each move runs as a pick-and-place in MuJoCo and on the real robot.</p>
+<video src="/files/vlm-sim.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Franka arm moving blocks in simulation"></video>
+<h3><a href="/projects/#vlm-symbolic-planner">VLM-based symbolic planner with constraints</a></h3>
+<p class="when">CMU Robot Autonomy · Fall 2026</p>
+<p>A Franka arm that spells words with lettered, colored blocks, working from one overhead photo and a plain-English command like "never put R in the center." Gemini Robotics-ER 2 reads the table and turns the command into PDDL goals and PDDL3 constraints, then a constraint-aware A* planner finds the shortest plan that follows them. Runs in MuJoCo and on the real robot.</p>
 <p class="buttons"><a class="button button--small" href="/projects/#vlm-symbolic-planner">Details</a><a class="button button--small" href="https://github.com/s-kumar72/vlm-based-symbolic-planner">GitHub</a><a class="button button--small" href="/files/vlm-symbolic-planner-report.pdf">Report</a><a class="button button--small" href="https://youtu.be/ST0Utlv0ckA">Video</a></p>
 </div>
 

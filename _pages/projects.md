@@ -34,21 +34,24 @@ Transparent objects are hard for robots to perceive. Depth cameras return holes 
 
 <p><a class="btn-link" href="https://github.com/s-kumar72/multimodal-transparent-object-manipulation">GitHub repository</a><a class="btn-link" href="/files/multimoda-transparent-object-manipulation-report.pdf">Final report (PDF)</a></p>
 
-## VLM-Based Symbolic Planner {#vlm-symbolic-planner}
+## VLM-Based Symbolic Planner with Constraints {#vlm-symbolic-planner}
 
-<p class="proj-meta">CMU Robot Autonomy, Fall 2026 to present · Team of 4</p>
+<p class="proj-meta">CMU Robot Autonomy, Fall 2026 · Team of 4</p>
 
-Given two top-down photos of a 3×3 grid, one of the current board and one of the goal, the robot works out how to get from one to the other and completest the task. The pipeline goes from perception to a symbolic state, then to a plan, then to execution on a Franka Panda arm.
+A Franka Panda spells 3–6 letter words with lettered, colored cubes on a 3×6 table grid. The user types a word and, optionally, a plain-English constraint such as "vowels red and consonants blue" or "never put R in the center." The VLM's only job is to translate. It fills in the parts of the planning problem that would normally be written by hand, and a classical planner does the actual planning.
 
 **How it works**
 
-1. **Perception (Gemini Robotics-ER 2):** both photos are sent to the VLM with a strict response schema, so it returns each object's grid cell as JSON. Answers are checked (known object names, cells inside the grid), and two answers must agree. Any reading that fails is rejected and requested again. Calibration converts grid cells to positions in the robot's frame.
-2. **Planning (PDDL + A\*):** the two states become a PDDL problem with a single `move` action. A* search, with an admissible heuristic (the number of goal facts not yet true), finds the shortest sequence of moves. When two blocks need to swap places, one is parked in a buffer cell.
-3. **Execution:** each move becomes a top-down pick-and-place, solved with inverse kinematics. It runs in MuJoCo and on the real Franka through frankapy.
+1. **Perception:** Gemini Robotics-ER 2 reads one overhead image into a list of blocks, each with a row, column, letter, and color, using a strict response schema. Each answer is checked against the grid (cells in bounds, known colors, one block per cell). The model is asked again until two valid answers agree. After that first look, the robot keeps its own record of the table.
+2. **Goals and constraints:** For each command, the VLM gets the PDDL domain, the current state, the word, and the constraint. It returns a PDDL goal, PDDL3 trajectory constraints, and an optional extra precondition on moves. The code then checks that every arrangement the goal allows actually spells the word. If one doesn't, the error goes back to the model to fix.
+3. **Planning:** A\* search checks the constraint after every move and drops a path as soon as it breaks the constraint (formula progression). This means a rule like "never put R in the center" holds at every step, not just at the end.
+4. **Execution:** Each move is a pick-and-place, built first in MuJoCo and then run on the real Franka through frankapy. A short hand-guided calibration covers the differences between simulation and the real robot.
 
-**My contributions:** I wrote the Gemini perception pipeline, the A* planner, and helped integrate the simulation and real-robot execution code.
+**My contributions:** I led the VLM integration. I proposed using response schemas for every model output, discretized the table into a symbolic grid, and built the Gemini perception pipeline with its consistency checks and two-vote agreement.
 
-**Next steps:** the robot will play tic-tac-toe autonomously against a human. A teammate trained a Q-learning agent, and I'm integrating it with closed-loop perception that re-observes the board after each move. Symbolic planning will then reset the board after each game.
+**Results:** On 7 test commands from the same starting layout, the planner found a shortest plan of 3–4 moves for every one, expanding at most 32 states.
+
+**Limitations:** Perception runs only once and execution is open loop, so a misread block or a missed grasp goes unnoticed. The natural next step is to look at the table again after each move.
 
 <p><a class="btn-link" href="https://github.com/s-kumar72/vlm-based-symbolic-planner">GitHub repository</a><a class="btn-link" href="/files/vlm-symbolic-planner-report.pdf">Final report (PDF)</a><a class="btn-link" href="https://youtu.be/ST0Utlv0ckA">Final video</a></p>
 
